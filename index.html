@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>আমেরিকার স্বাধীনতা যুদ্ধ · ১৭৭৫-১৭৮৩ | ইতিহাসের আলো</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&family=Baloo+Da+2:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Serif Bengali', serif;
+      background: #0a0c0f;
+      color: #f0e6d2;
+      line-height: 1.8;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    #particleCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.4;
+    }
+    .content-wrapper {
+      position: relative;
+      z-index: 2;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      background: rgba(10, 12, 15, 0.8);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-family: 'Baloo Da 2', cursive;
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #f9d423, #ff4e50);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 15px rgba(249,212,35,0.5);
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #d4af37;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .nav-links a:hover {
+      color: #ffb347;
+    }
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(circle at 30% 40%, #1a1e2b, #0a0c0f);
+      padding: 2rem;
+    }
+    .hero svg {
+      width: 280px;
+      margin-bottom: 2rem;
+      filter: drop-shadow(0 0 25px #d4af37);
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    .hero h1 {
+      font-size: 4rem;
+      background: linear-gradient(45deg, #fceabb, #f8b500);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.4rem;
+      max-width: 800px;
+      color: #c0c0c0;
+    }
+    .section {
+      padding: 5rem 5%;
+    }
+    .section-title {
+      font-size: 2.6rem;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      color: #e6c300;
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: #ff4e50;
+      margin: 0.8rem auto;
+    }
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .info-card {
+      background: rgba(20, 22, 30, 0.8);
+      backdrop-filter: blur(12px);
+      padding: 2rem;
+      border-radius: 25px;
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      transition: 0.4s;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+    }
+    .info-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 50px -12px rgba(255,180,0,0.25);
+    }
+    .info-card h3 {
+      margin-bottom: 1rem;
+      color: #f9d423;
+    }
+    .timeline-wrapper {
+      background: #0d0f13;
+    }
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .timeline-item {
+      display: flex;
+      width: 80%;
+      margin: 2rem 0;
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 1.8rem;
+      border: 1px solid rgba(212,175,55,0.2);
+      transition: 0.4s;
+      transform-style: preserve-3d;
+    }
+    .timeline-item:hover {
+      transform: rotateY(3deg) scale(1.02);
+    }
+    .timeline-year {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #ffb347;
+      margin-right: 2rem;
+      min-width: 100px;
+    }
+    .accordion-item {
+      background: #1a1c24;
+      margin: 1rem 0;
+      border-radius: 15px;
+      border: 1px solid #d4af37;
+      overflow: hidden;
+    }
+    .accordion-header {
+      padding: 1.2rem;
+      font-weight: 700;
+      background: #22242e;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+    }
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+      background: #14161c;
+      padding: 0 1.5rem;
+      color: #ddd;
+    }
+    .accordion-body.open {
+      max-height: 500px;
+      padding: 1.5rem;
+    }
+    .flip-card {
+      background: transparent;
+      width: 280px;
+      height: 320px;
+      perspective: 1000px;
+      margin: 2rem auto;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s;
+      transform-style: preserve-3d;
+    }
+    .flip-card:hover .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 25px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.7);
+    }
+    .flip-card-front {
+      background: linear-gradient(145deg, #2a2a35, #1a1a22);
+      border: 1px solid #d4af37;
+      font-size: 1.2rem;
+    }
+    .flip-card-back {
+      background: #11131a;
+      transform: rotateY(180deg);
+      border: 1px solid #ffb347;
+      font-size: 0.95rem;
+      text-align: left;
+      overflow-y: auto;
+    }
+    blockquote {
+      font-style: italic;
+      border-left: 4px solid #f9d423;
+      padding-left: 1.5rem;
+      margin: 2rem 0;
+      color: #d4af37;
+    }
+    footer {
+      background: #0b0d12;
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid gold;
+    }
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.5rem; }
+      .timeline-item { flex-direction: column; width: 95%; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particleCanvas"></canvas>
+  <div class="content-wrapper">
+    <nav>
+      <div class="logo">🇺🇸 স্বাধীনতার সূর্য</div>
+      <div class="nav-links">
+        <a href="#rebellion">🔥 বিদ্রোহের কারণ</a>
+        <a href="#war">⚔️ যুদ্ধের কারণ</a>
+        <a href="#britishfail">🚩 ব্রিটিশ ব্যর্থতা</a>
+        <a href="#treaty">🕊️ প্যারিস চুক্তি</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <svg viewBox="0 0 200 150" fill="none">
+        <circle cx="100" cy="40" r="15" fill="#f1c27d" stroke="#8b5a2b" stroke-width="2"/>
+        <rect x="85" y="55" width="30" height="45" fill="#2c4c8c" rx="5"/>
+        <path d="M45 120 L100 25 L155 120" fill="#b22234" stroke="#fff" stroke-width="2"/>
+        <circle cx="70" cy="60" r="8" fill="white"/>
+        <path d="M60 120 L100 60 L140 120" stroke="#f9d423" stroke-width="4"/>
+        <text x="62" y="48" fill="white" font-size="10">★</text>
+      </svg>
+      <h1 data-aos="zoom-in">আমেরিকার স্বাধীনতা যুদ্ধ</h1>
+      <p data-aos="fade-up">১৭৭৫–১৭৮৩ : ১৩টি উপনিবেশের ব্রিটিশ শাসন থেকে মুক্তির গৌরবগাথা</p>
+    </div>
+
+    <div class="timeline-wrapper section">
+      <h2 class="section-title" data-aos="fade-down">⏳ ঘটনাপঞ্জি</h2>
+      <div class="timeline">
+        <div class="timeline-item" data-aos="fade-right"><div class="timeline-year">১৭৬৫</div><div><h3>স্ট্যাম্প অ্যাক্ট</h3><p>প্রত্যক্ষ কর আরোপ; প্রতিনিধিত্বহীন করারোপের প্রতিবাদ শুরু।</p></div></div>
+        <div class="timeline-item" data-aos="fade-left"><div class="timeline-year">১৭৭৩</div><div><h3>বস্টন টি পার্টি</h3><p>চা করের প্রতিবাদে বস্টন বন্দরে চা ধ্বংস।</p></div></div>
+        <div class="timeline-item" data-aos="fade-right"><div class="timeline-year">১৭৭৫</div><div><h3>লেক্সিংটন ও কনকর্ড</h3><p>প্রথম সশস্ত্র সংঘর্ষ; যুদ্ধের সূচনা।</p></div></div>
+        <div class="timeline-item" data-aos="fade-left"><div class="timeline-year">১৭৭৬</div><div><h3>স্বাধীনতার ঘোষণা</h3><p>৪ জুলাই থমাস জেফারসনের খসড়ায় স্বাধীনতা ঘোষণা।</p></div></div>
+        <div class="timeline-item" data-aos="fade-right"><div class="timeline-year">১৭৭৭</div><div><h3>সারাতোগার যুদ্ধ</h3><p>আমেরিকানদের বড় জয়; ফ্রান্সের মিত্রতা লাভ।</p></div></div>
+        <div class="timeline-item" data-aos="fade-left"><div class="timeline-year">১৭৮১</div><div><h3>ইয়র্কটাউনের যুদ্ধ</h3><p>ব্রিটিশ জেনারেল কর্নওয়ালিসের আত্মসমর্পণ।</p></div></div>
+        <div class="timeline-item" data-aos="fade-right"><div class="timeline-year">১৭৮৩</div><div><h3>প্যারিস শান্তি চুক্তি</h3><p>ব্রিটেন আনুষ্ঠানিকভাবে আমেরিকার স্বাধীনতা স্বীকার।</p></div></div>
+      </div>
+    </div>
+
+    <div class="section" id="rebellion">
+      <h2 class="section-title" data-aos="flip-up">🔥 উপনিবেশগুলো বিদ্রোহ করেছিল কেন?</h2>
+      <div class="grid-2col">
+        <div class="info-card"><h3><i class="fas fa-gavel"></i> প্রতিনিধিত্বহীন করারোপ</h3><p>স্ট্যাম্প অ্যাক্ট, সুগার অ্যাক্টের মতো কর পার্লামেন্টে কোনো আমেরিকান প্রতিনিধি ছাড়াই চাপানো হয়। স্লোগান ওঠে— "No taxation without representation."</p></div>
+        <div class="info-card"><h3><i class="fas fa-ship"></i> বাণিজ্যিক বিধি-নিষেধ</h3><p>ন্যাভিগেশন অ্যাক্টের মাধ্যমে আমেরিকানদের শুধুমাত্র ব্রিটেনের সাথে বাণিজ্যে বাধ্য করা হয়, যা তাদের অর্থনীতিকে ক্ষতিগ্রস্ত করে।</p></div>
+        <div class="info-card"><h3><i class="fas fa-coins"></i> সপ্তবর্ষীয় যুদ্ধের ঋণ</h3><p>১৭৬৩ সালে ফ্রান্সের বিরুদ্ধে যুদ্ধের পর ব্রিটেন ঋণগ্রস্ত হয়ে পড়ে এবং উপনিবেশগুলোর ওপর করের বোঝা বাড়ায়।</p></div>
+        <div class="info-card"><h3><i class="fas fa-mug-hot"></i> বস্টন টি পার্টি (১৭৭৩)</h3><p>চায়ের ওপর করের প্রতিবাদে সনস অব লিবার্টির সদস্যরা ব্রিটিশ জাহাজের চা সমুদ্রে নিক্ষেপ করে।</p></div>
+        <div class="info-card"><h3><i class="fas fa-book-open"></i> নবজাগরণের চিন্তাধারা</h3><p>জন লক, থমাস পেইনের 'কমন সেন্স' গ্রন্থ উপনিবেশবাসীর মধ্যে স্বাধীনতা ও প্রাকৃতিক অধিকারের ধারণা ছড়িয়ে দেয়।</p></div>
+        <div class="info-card"><h3><i class="fas fa-handcuffs"></i> অসহনীয় আইন (Intolerable Acts)</h3><p>বস্টন টি পার্টির পর ব্রিটিশ পার্লামেন্ট ম্যাসাচুসেটসের স্বায়ত্তশাসন কেড়ে নেয় ও বস্টন বন্দর বন্ধ করে দেয়।</p></div>
+      </div>
+    </div>
+
+    <div class="section" id="war" style="background:#0b0e14;">
+      <h2 class="section-title" data-aos="zoom-out">⚔️ যুদ্ধের কারণসমূহ</h2>
+      <div class="grid-2col">
+        <div class="info-card"><h3>কন্টিনেন্টাল কংগ্রেস</h3><p>১৭৭৪ সালে প্রথম কন্টিনেন্টাল কংগ্রেস ব্রিটিশ পণ্য বয়কট করে। ১৭৭৫ সালে দ্বিতীয় কংগ্রেস জর্জ ওয়াশিংটনকে প্রধান সেনাপতি নিযুক্ত করে।</p></div>
+        <div class="info-card"><h3>লেক্সিংটন ও কনকর্ডের যুদ্ধ</h3><p>১৭৭৫ সালের এপ্রিলে ব্রিটিশ সেনাদের অস্ত্রাগার দখলের চেষ্টা ব্যর্থ হলে প্রথম রক্তপাত ঘটে; যুদ্ধ অনিবার্য হয়ে ওঠে।</p></div>
+        <div class="info-card"><h3>স্বাধীনতার ঘোষণা</h3><p>৪ জুলাই ১৭৭৬ সালে ১৩টি উপনিবেশ আনুষ্ঠানিকভাবে ব্রিটেন থেকে স্বাধীনতা ঘোষণা করে। থমাস জেফারসন এই ঘোষণাপত্রের প্রধান রচয়িতা।</p></div>
+        <div class="info-card"><h3>সামরিক সংগঠন</h3><p>জর্জ ওয়াশিংটন কন্টিনেন্টাল আর্মিকে সুসংগঠিত করেন, যদিও তাদের প্রশিক্ষণ ও অস্ত্রের অভাব ছিল।</p></div>
+      </div>
+      <div class="flip-card" data-aos="flip-left">
+        <div class="flip-card-inner">
+          <div class="flip-card-front"><i class="fas fa-flag-usa" style="font-size:3rem;"></i><span>স্বাধীনতার ঘোষণা</span></div>
+          <div class="flip-card-back"><p>"আমরা এই সত্যগুলোকে স্বতঃসিদ্ধ বলে মানি— যে সকল মানুষ সমানভাবে সৃষ্ট... তাদের জীবন, স্বাধীনতা ও সুখান্বেষণের অধিকার আছে।"<br>— থমাস জেফারসন</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="britishfail">
+      <h2 class="section-title" data-aos="flip-down">🚩 ব্রিটিশদের পরাজয়ের কারণ</h2>
+      <div class="grid-2col">
+        <div class="info-card"><h3>🌍 ভৌগোলিক দূরত্ব</h3><p>ব্রিটেন থেকে আমেরিকা প্রায় ৩০০০ মাইল দূরে; সৈন্য ও রসদ পাঠাতে বিপুল সময় ও অর্থ ব্যয় হতো।</p></div>
+        <div class="info-card"><h3>🏞️ অপরিচিত ভূখণ্ড</h3><p>আমেরিকানরা নিজেদের পরিচিত জঙ্গল ও পাহাড়ে গেরিলা কৌশলে যুদ্ধ করে; ব্রিটিশ সেনারা এতে বিপর্যস্ত হয়।</p></div>
+        <div class="info-card"><h3>⭐ জর্জ ওয়াশিংটনের নেতৃত্ব</h3><p>তিনি বারবার পরাজয়ের মুখেও সেনাবাহিনীকে ধরে রাখেন এবং চূড়ান্ত বিজয় ছিনিয়ে আনেন।</p></div>
+        <div class="info-card"><h3>⚜️ ফ্রান্সের সাহায্য</h3><p>সারাতোগার যুদ্ধের পর ফ্রান্স আমেরিকানদের পক্ষে যোগ দেয়। ফরাসি নৌবাহিনী ও অর্থ ইয়র্কটাউনের বিজয় নিশ্চিত করে।</p></div>
+        <div class="info-card"><h3>🗳️ ব্রিটেনে জনমতের বিরোধিতা</h3><p>দীর্ঘ যুদ্ধে ব্রিটিশ অর্থনীতি ভেঙে পড়ে; পার্লামেন্ট ও জনগণের অনেকেই যুদ্ধের বিপক্ষে ছিলেন।</p></div>
+        <div class="info-card"><h3>🌲 গেরিলা যুদ্ধ</h3><p>প্রথাগত সারিবদ্ধ যুদ্ধের বদলে আমেরিকান মিলিশিয়ারা অতর্কিত হামলা চালিয়ে ব্রিটিশদের বিপাকে ফেলে।</p></div>
+      </div>
+    </div>
+
+    <div class="section" id="treaty" style="background:#0b0e14;">
+      <h2 class="section-title" data-aos="fade-up">🕊️ প্যারিস শান্তি চুক্তি ও ফলাফল</h2>
+      <div class="accordion">
+        <div class="accordion-item"><div class="accordion-header">📜 চুক্তির শর্তাবলি <i class="fas fa-chevron-down"></i></div><div class="accordion-body"><p>ব্রিটেন ১৩টি উপনিবেশকে স্বাধীন ও সার্বভৌম রাষ্ট্র হিসেবে স্বীকৃতি দেয়। মিসিসিপি নদী পর্যন্ত ভূখণ্ড আমেরিকার অন্তর্ভুক্ত হয়।</p></div></div>
+        <div class="accordion-item"><div class="accordion-header">🏛️ নতুন জাতির জন্ম <i class="fas fa-chevron-down"></i></div><div class="accordion-body"><p>১৭৮৭ সালে মার্কিন সংবিধান রচিত হয় এবং ১৭৮৯ সালে জর্জ ওয়াশিংটন প্রথম রাষ্ট্রপতি হন।</p></div></div>
+        <div class="accordion-item"><div class="accordion-header">🌍 বৈশ্বিক প্রভাব <i class="fas fa-chevron-down"></i></div><div class="accordion-body"><p>আমেরিকার সাফল্য ফরাসি বিপ্লব (১৭৮৯) ও লাতিন আমেরিকার স্বাধীনতা আন্দোলনে অনুপ্রেরণা জোগায়।</p></div></div>
+      </div>
+      <blockquote data-aos="fade-in">"আমেরিকার স্বাধীনতা যুদ্ধ ছিল নিপীড়িত মানুষের অধিকার প্রতিষ্ঠার এক অনন্য দৃষ্টান্ত।"</blockquote>
+    </div>
+
+    <footer>
+      <p>✨ 2D কার্টুন · 3D ফ্লিপ · 4D টাইমলাইন | ইতিহাসের আলো ✨</p>
+      <p style="color:#d4af37;">© ২০২৬ · শিক্ষামূলক ওয়েবসাইট</p>
+    </footer>
+  </div>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: false, mirror: true });
+
+    document.querySelectorAll('.accordion-header').forEach(header => {
+      header.addEventListener('click', () => {
+        header.nextElementSibling.classList.toggle('open');
+      });
+    });
+
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    let particles = [];
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2 + 0.5;
+        this.speedX = Math.random() * 0.5 - 0.25;
+        this.speedY = Math.random() * 0.5 - 0.25;
+        this.color = `rgba(255, 215, 0, ${Math.random() * 0.5 + 0.2})`;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+      }
+      draw() {
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    for (let i = 0; i < 130; i++) particles.push(new Particle());
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(animate);
+    }
+    animate();
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
